@@ -1,0 +1,21 @@
+services:
+  frontend:
+    build: .
+    image: ps5hub-frontend
+    container_name: ps5hub-frontend
+    restart: unless-stopped
+    environment:
+      - NODE_ENV=production
+    expose:
+      - "80"
+
+  nginx:
+    image: nginx:alpine
+    container_name: ps5hub-nginx
+    restart: unless-stopped
+    depends_on:
+      - frontend
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
